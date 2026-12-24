@@ -2,7 +2,7 @@ package proxy
 
 import (
 	"bytes"
-	"errors"
+	"cmp"
 	"fmt"
 	"os"
 	"os/exec"
@@ -55,16 +55,12 @@ func FetchToken(ghPath string, profile config.Profile) (string, error) {
 func runTokenCommand(profile config.Profile) (string, error) {
 	var stderr bytes.Buffer
 	command := exec.Command(profile.TokenCommand[0], profile.TokenCommand[1:]...)
-	command.Env = withVar(os.Environ(), InTokenCommandEnv, "1")
-	command.Stderr = &stderr
+	command.Env = os.Environ()
 	output, err := command.Output()
-	token := string(output)
-	if err == nil && token == "" {
-		err = errors.New("it printed nothing")
-	}
+	token := strings.TrimSpace(string(output))
 	if err != nil {
 		return "", fmt.Errorf("token_command gave no token for user %s on %s: %s",
-			profile.User, profile.HostOrDefault(), strings.TrimSpace(stderr.String()))
+			profile.User, profile.HostOrDefault(), cmp.Or(strings.TrimSpace(stderr.String()), err.Error()))
 	}
 	return token, nil
 }
