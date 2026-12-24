@@ -2,7 +2,6 @@ package proxy
 
 import (
 	"bytes"
-	"cmp"
 	"errors"
 	"fmt"
 	"os"
@@ -59,13 +58,13 @@ func runTokenCommand(profile config.Profile) (string, error) {
 	command.Env = withVar(os.Environ(), InTokenCommandEnv, "1")
 	command.Stderr = &stderr
 	output, err := command.Output()
-	token := strings.TrimSpace(string(output))
+	token := string(output)
 	if err == nil && token == "" {
 		err = errors.New("it printed nothing")
 	}
 	if err != nil {
 		return "", fmt.Errorf("token_command gave no token for user %s on %s: %s",
-			profile.User, profile.HostOrDefault(), cmp.Or(strings.TrimSpace(stderr.String()), err.Error()))
+			profile.User, profile.HostOrDefault(), strings.TrimSpace(stderr.String()))
 	}
 	return token, nil
 }

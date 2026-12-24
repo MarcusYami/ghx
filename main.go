@@ -139,9 +139,6 @@ func scheduleUpdate(cfg config.Config, stateDir string) {
 
 // matchProfile finds no profile inside a token_command, so a gh in there is plain gh.
 func matchProfile(cfg config.Config, cwd string) resolve.Match {
-	if os.Getenv(proxy.InTokenCommandEnv) != "" {
-		return resolve.Match{}
-	}
 	return resolve.Profile(cfg, cwd, os.Getenv(profileOverrideEnv), resolve.GitOriginURL)
 }
 

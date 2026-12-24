@@ -5,7 +5,7 @@ const DefaultHost = "github.com"
 type Profile struct {
 	User               string   `yaml:"user"`
 	Host               string   `yaml:"host"`
-	TokenCommand       []string `yaml:"token_command"`
+	TokenCommand       []string `yaml:"tokencommand"`
 	Name               string   `yaml:"name"`
 	Email              string   `yaml:"email"`
 	GitIdentity        string   `yaml:"git_identity"`
